@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje Importante</title>
+    <style>
+        html, body {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000000; overflow: hidden; cursor: pointer;
+        }
+        img { width: 100%; height: 100%; object-fit: contain; }
+        
+        #aviso {
+            position: absolute; 
+            /* He bajado el aviso a 92% para que quede en tu zona roja */
+            top: 89%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: Arial, sans-serif; 
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px; 
+            border-radius: 20px; 
+            font-size: 14px;
+            pointer-events: none; 
+            transition: opacity 0.5s ease;
+            white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+        }
+    </style>
+</head>
+<body onclick="iniciarAccion()">
+
+    <div id="aviso">Unirse a grupos de WhatsApp</div>
+    <img src="1.png" alt="Imagen a pantalla completa">
+
+    <script>
+        function iniciarAccion() {
+            let pagina = document.documentElement;
+
+            // 1. Activar pantalla completa
+            if (pagina.requestFullscreen) {
+                pagina.requestFullscreen();
+            } else if (pagina.webkitRequestFullscreen) {
+                pagina.webkitRequestFullscreen();
+            }
+
+            // 2. Redirección al link de WhatsApp
+            setTimeout(function() {
+                window.location.href = "https://chat.whatsapp.com/GgVVlqhmxrD7ISltu5rGlD"; 
+            }, 500);
+        }
+    </script>
+</body>
+</html>
